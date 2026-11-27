@@ -17,6 +17,9 @@ Get the latest version under **[Releases](../../releases/latest)**:
 3. Optional packs: unpack into the `CyphersOsprey` folder.
 4. Start DCS.
 
+The Standard download for the osprey contains the 4K Texture pack - if you want to install the 8K Textures, please download them seperatly and install them accordingly.
+The moving map works even if you do not download the pack but will show only a black Background. You can download the map package and only install it for the maps you own. This saves Disk space. You can download the map pack afterwards again if you want to implement one more
+
 ## Support
 
 Enjoying the Osprey? You can support the project on Ko-fi – completely optional.
