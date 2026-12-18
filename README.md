@@ -17,6 +17,17 @@ Get the latest version under **[Releases](../../releases/latest)**:
 2. Run the installer and follow the steps
 3. Start DCS
 
+### Manual installation (without the installer)
+
+Use this if you prefer not to run the installer, for example because your virus scanner objects to it.
+
+1. Close DCS
+2. Download `Cyphers_Osprey_<version>_manual.zip`
+3. Unpack it into your `Saved Games\DCS` folder, so that the folders `Mods` and `Scripts` merge with the ones already there
+4. Start DCS
+
+To update, close DCS and unpack the new zip over the old files. To remove the aircraft, delete the folder `Saved Games\DCS\Mods\aircraft\CyphersOsprey` and the file `Saved Games\DCS\Scripts\Hooks\CyphersOsprey_hook.lua`.
+
 ### Maps (optional)
 
 The moving map works without the pack, but then shows no terrain.
