@@ -1,24 +1,35 @@
 # MV-22B Osprey for DCS World
 
-**Free download** Cyphers Osprey is and stays free.
+**Free download.** Cyphers Osprey is and stays free.
+
+This is an **Open Beta**: it works, but it may still contain bugs. Please report them (see Community below).
 
 ## Download
 
 Get the latest version under **[Releases](../../releases/latest)**:
 
-- `CyphersOsprey_v<version>.zip` – the aircraft (required)
-- `CyphersOsprey_Maps_All_v<version>.zip` – moving-map pack for all terrains (optional)
-- `CyphersOsprey_Textures8K_v<version>.zip` – 8K textures (optional)
+- `Osprey_Installer_<version>.exe` – installer for the aircraft (required)
+- `CyphersOsprey_Maps.zip` – moving-map pack for all terrains (optional)
 
 ## Install
 
 1. Close DCS
-2. Unpack the aircraft zip into `Saved Games\DCS\Mods\aircraft\`
-3. Optional packs: unpack into the `CyphersOsprey` folder
-4. Start DCS
+2. Run the installer and follow the steps
+3. Start DCS
 
-The Standard download for the osprey contains the 4K Texture pack - if you want to install the 8K Textures, please download them seperatly and install them accordingly
-The moving map works even if you do not download the pack but will show only a black Background. You can download the map package and only install it for the maps you own. This saves Disk space. You can download the map pack afterwards again if you want to implement one more
+### Maps (optional)
+
+The moving map works without the pack, but then shows no terrain.
+
+1. Unpack `CyphersOsprey_Maps.zip`
+2. Copy the folder `Maps` into `Saved Games\DCS\Mods\aircraft\CyphersOsprey\`
+3. Delete the terrain folders you do not own or do not fly. This saves disk space
+4. To add a terrain later, download the pack again and copy only that folder
+
+## Manual
+
+The manual is installed with the aircraft:
+`Saved Games\DCS\Mods\aircraft\CyphersOsprey\Manual\CyphersOsprey_openBeta_Manual.pdf`
 
 ## Support
 
