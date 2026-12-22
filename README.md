@@ -45,7 +45,7 @@ The manual is installed with the aircraft:
 
 ## License
 
-Free to use, not open source. See [LICENSE.txt](LICENSE.txt).
+Free to use, not open source. See [License](License).
 
 ## Community
 
