@@ -8,7 +8,8 @@ This is not an open source license. The mod is free to use, but it stays the pro
 1. What you may do
 
    a) Install and use the mod for free in DCS World, for private use and for streaming or recording videos.
-   b) Make and publish liveries with the paint template that comes with the mod.
+   b) Make and publish liveries with the paint template. The template is not part of the first release and will be
+      provided later, as soon as it is available.
    c) Make add-ons that are installed next to the mod, on your own responsibility (see section 5).
    d) Use a mod manager (for example OvGME) with the package you downloaded yourself from the official download page.
 
