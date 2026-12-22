@@ -8,9 +8,9 @@ This is an **Open Beta**: it works, but it may still contain bugs. Please report
 
 Get the latest version under **[Releases](../../releases/latest)**:
 
-- `Osprey_Installer_<version>.exe` – installer for the aircraft (required)
-- `Cyphers_Osprey_<version>_manual.zip` – the same aircraft without an installer, for a manual installation (alternative to the installer)
-- `CyphersOsprey_Maps.zip` – moving-map pack for all terrains (optional)
+- `Osprey_Installer_<version>.exe` – installs the aircraft for you. The easiest way, recommended.
+- `Cyphers_Osprey_<version>_manual.zip` – the same aircraft as a plain zip, to install by hand without the installer (see below).
+- `CyphersOsprey_Maps.zip` – optional map pack. Only needed if you want terrain on the moving map.
 
 ## Install
 
