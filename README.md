@@ -43,6 +43,10 @@ The moving map works without the pack, but then shows no terrain.
 The manual is installed with the aircraft:
 `Saved Games\DCS\Mods\aircraft\CyphersOsprey\Manual\CyphersOsprey_openBeta_Manual.pdf`
 
+## License
+
+Free to use, not open source. See [LICENSE.txt](LICENSE.txt).
+
 ## Community
 
 Bug reports, news and help on Discord: https://discord.gg/2s5g2bE5nk
