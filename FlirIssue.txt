@@ -1,0 +1,92 @@
+MV-22B: FLIR
+
+STATUS
+
+I did not get a FLIR picture working in the MV-22B. The FLIR page and the video layer behind the VSD are there, but they show
+FLIR INOP and NO VIDEO FEED. I tried, it did not work out, and I have left it as it is. I am not working on it any further
+
+If you want to try it yourself, the mod has one small entry point, described below. That is all it contains for this
+
+I have nothing to do with anything that gets installed over the mod. I don't provide, check, host, link or support it, and I'm
+not responsible for what it does. Use it at your own risk. The entry point can change or go away in any update
+
+ENTRY POINT
+
+The mod looks for one optional file: Cockpit/Scripts/FlirPort/flir_port.lua. If it is missing, throws an error, returns something
+invalid or has a different port version, the mod runs as if the file wasn't there. It loads nothing else from outside
+
+While the file is valid, the mod switches on the FLIR controls (track handle slew, modes, field of view, polarity, Point Track,
+keys and axes, FLIR softkeys) and two picture layers: the whole FLIR page, and the VSD behind its symbols
+
+Add-on files go over the mod folder (Mods/aircraft/<mod folder>/) with their paths kept. To remove an add-on, delete
+Cockpit/Scripts/FlirPort/ and the add-on's other files
+
+THE FILE
+
+flir_port.lua is run with dofile and returns a table:
+
+    return {
+        version = 1,                        -- must equal OSPREY_FLIR_PORT_VERSION, otherwise the file is ignored
+        picture_material = "<name>",        -- material the pages draw
+        camera = {                          -- optional, one camera indicator
+            class = "<indicator class>",
+            script = "FlirPort/<file>.lua", -- relative to Cockpit/Scripts/, no "..", no drive letters
+            target = "<render target>",     -- optional
+        },
+        update = function(dt) end,          -- optional, called on every FLIR update (about 20 Hz), dt in seconds
+    }
+
+Before the file runs, the mod sets OSPREY_FLIR_PORT_VERSION (a number, currently 1) and OSPREY_FLIR_PORT_BASE (the path of
+Cockpit/Scripts/ with a trailing separator). The file runs once in every Lua state that needs it (cockpit, input, devices,
+displays). Keep its top level free of side effects and create parameter handles inside update. update runs under pcall. The
+first error switches it off and writes one line to the DCS log
+
+PARAMETERS (cockpit parameters, get_param_handle(name))
+
+Set by the mod:
+
+    OSPREY_FLIR_AZ_DEG          azimuth of the line of sight relative to the nose, degrees, right positive, limit +/-110
+    OSPREY_FLIR_EL_DEG          elevation relative to the nose, degrees, up positive, -80 to +25
+    OSPREY_FLIR_FOV_DEG         horizontal field of view in degrees: 40, 22 or 10
+    OSPREY_FLIR_SENSOR_REQUEST  0 no picture wanted, 1 IR picture wanted
+    OSPREY_FLIR_POLARITY        1 WHT, 2 BLK. Display value only, the mod does not change the picture
+    OSPREY_FLIR_MODE            1 FPV, 2 FWD, 3 MAN, 4 PT, 5 SCAN, 6 SBY
+
+The request is 1 only while a display shows the FLIR page or the VSD, the FLIR is powered and cooled down (180 s, none in a
+hot start) and the mode is not SBY
+
+Set by the add-on:
+
+    OSPREY_FLIR_PICTURE         1 the add-on delivers a picture now, 0 it does not
+
+HOW THE PICTURE GETS TO THE PAGES
+
+picture_material goes unchanged into the display drawing as the material of one quad over the whole display (a render target
+material name or a texture path). It is drawn behind all symbols on the FLIR page and behind the VSD symbols on the VSD, but only
+while OSPREY_FLIR_PICTURE is 1 and the FLIR is ready. Otherwise the pages show FLIR INOP and NO VIDEO FEED
+
+If camera is given, the mod adds that indicator in device_init.lua, the same way as its kneeboard indicator
+
+Order: the mod sets the request to 1, the add-on starts its camera and sets OSPREY_FLIR_PICTURE to 1, and the pages show the
+picture. When the request goes back to 0, the add-on stops the camera and sets the picture to 0
+
+WITHOUT AN ADD-ON
+
+FLIR INOP, NO VIDEO FEED, no FLIR keys, no FLIR bindings, turret parked
+
+WHAT THE MOD DOES NOT DO
+
+It does not process the picture (no WHT/BLK, no LACE). Gimbal limits, slew rates, field widths and the cool-down are estimates
+
+MINIMAL EXAMPLE
+
+    -- Cockpit/Scripts/FlirPort/flir_port.lua
+    if OSPREY_FLIR_PORT_VERSION ~= 1 then return nil end
+    return {
+        version = 1,
+        picture_material = "Cockpit/Textures/my_test_picture.dds",
+        update = function(dt)
+            local request = get_param_handle("OSPREY_FLIR_SENSOR_REQUEST"):get()
+            get_param_handle("OSPREY_FLIR_PICTURE"):set(request > 0.5 and 1 or 0)
+        end,
+    }
