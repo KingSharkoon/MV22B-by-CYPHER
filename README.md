@@ -8,19 +8,10 @@ This is an **Open Beta**: it works, but it may still contain bugs. Please report
 
 Get the latest version under **[Releases](../../releases/latest)**:
 
-- `Osprey_Installer_<version>.exe` – installs the aircraft for you. The easiest way, recommended.
-- `Cyphers_Osprey_<version>_manual.zip` – the same aircraft as a plain zip, to install by hand without the installer (see below).
+- `Cyphers_Osprey_<version>_manual.zip` – the aircraft.
 - `CyphersOsprey_Maps.zip` – optional map pack. Only needed if you want terrain on the moving map.
 
 ## Install
-
-1. Close DCS
-2. Run the installer and follow the steps
-3. Start DCS
-
-### Manual installation (without the installer)
-
-Use this if you prefer not to run the installer, for example because your virus scanner objects to it.
 
 1. Close DCS
 2. Download `Cyphers_Osprey_<version>_manual.zip`
