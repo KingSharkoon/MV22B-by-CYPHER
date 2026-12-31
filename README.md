@@ -8,13 +8,13 @@ This is an **Open Beta**: it works, but it may still contain bugs. Please report
 
 Get the latest version under **[Releases](../../releases/latest)**:
 
-- `Cyphers_Osprey_<version>.zip` – the aircraft.
+- `MV22B-by-CYPHER_v<version>.zip` – the aircraft.
 - `CyphersOsprey_Maps.zip` – optional map pack. Only needed if you want terrain on the moving map.
 
 ## Install
 
 1. Close DCS
-2. Download `Cyphers_Osprey_<version>.zip`
+2. Download `MV22B-by-CYPHER_v<version>.zip`
 3. Unpack it into your `Saved Games\DCS` folder, so that the folders `Mods` and `Scripts` merge with the ones already there
 4. Start DCS
 
